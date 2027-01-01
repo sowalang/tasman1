@@ -8,7 +8,7 @@ type Picture
   height: Int
   pixels: String
 
-fn decode_mst(text: String, count: Int(α >= 0)) -> List<String>
+fn decode_mst(text: String, count: Int(value >= 0)) -> List<String>
   desc Rozpakowuje count punktów. Gdy danych jest mniej, resztę wypełnia ostatni kolor.
   why format-plikow.md#obrazki-mst
 
@@ -16,7 +16,7 @@ fn decode_mst(text: String, count: Int(α >= 0)) -> List<String>
   example decode_mst("7r12", 13) == split("7777777777777", "")
   property len(decode_mst("7", count)) == count
 
-fn cut(sheet: List<String>, sheet_width: Int(α > 0), x: Int, y: Int, width: Int, height: Int) -> Picture
+fn cut(sheet: List<String>, sheet_width: Int(value > 0), x: Int, y: Int, width: Int, height: Int) -> Picture
   desc Wycina obrazek z arkusza. Punkty poniżej arkusza są czarne.
 
   example cut(["1", "2", "3", "4", "5", "6"], 3, 1, 0, 2, 3) == Picture(width: 2, height: 3, pixels: "235600")
