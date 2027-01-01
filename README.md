@@ -95,4 +95,4 @@ tasman/
 
 ## Licencja
 
-Gra nie ma na razie licencji, więc wszystkie prawa są zastrzeżone. Kod i grafikę można tu obejrzeć, ale żeby ich użyć, zmienić je albo rozpowszechniać, trzeba mieć zgodę autorów.
+© 1995–2026 Marcin Stefaniak, Magdalena Stefaniak. Wszystkie prawa zastrzeżone. Można oglądać kod i grać na własny użytek, a na resztę trzeba mieć zgodę autorów: [LICENSE](LICENSE).
