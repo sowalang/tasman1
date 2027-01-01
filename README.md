@@ -1,6 +1,6 @@
 # tasman
 
-Gra logiczna z 1995 roku, napisana wtedy w Turbo Pascalu 7 na DOS-a, a tu przepisana na [Sowę](https://github.com/marcin/sowa). Tasman zbiera monety na planszy 10×10, ucieka przed spadającymi kamieniami, uważa na nitroglicerynę i szuka wyjścia. Gra działa w oknie na macOS i w przeglądarce.
+Gra logiczna z 1995 roku, napisana wtedy w Turbo Pascalu 7 na DOS-a, a tu przepisana na [Sowę](https://github.com/sowalang/sowa). Tasman zbiera monety na planszy 10×10, ucieka przed spadającymi kamieniami, uważa na nitroglicerynę i szuka wyjścia. Gra działa w oknie na macOS i w przeglądarce.
 
 ![Dwa ekrany gry: tytuł ułożony z desek i plansza 1 z Tasmanem, monetami, kamieniami i murem](widok.png)
 
@@ -17,7 +17,7 @@ Ten projekt pokazuje:
 
 ## Uruchomienie
 
-Potrzebny jest [kompilator Sowy](https://github.com/marcin/sowa/blob/main/compiler/README.md).
+Potrzebny jest [kompilator Sowy](https://github.com/sowalang/sowa/blob/main/compiler/README.md).
 
 ```sh
 sowa run
@@ -25,7 +25,7 @@ sowa run
 
 Otworzy się okno z grą. `sowa build` tworzy zwykły program `.sowa/app_rs`, z grafiką w środku. Uruchamia się go w katalogu, w którym jest podkatalog `plansze`.
 
-Ta sama gra w przeglądarce ([szczegóły](https://github.com/marcin/sowa#gra-w-oknie-i-na-stronie)). `strona` to [mały serwer w Sowie](https://github.com/marcin/sowa#serwer-strony-w-sowie), trzy krótkie pliki w katalogu obok gry:
+Ta sama gra w przeglądarce ([szczegóły](https://github.com/sowalang/sowa#gra-w-oknie-i-na-stronie)). `strona` to [mały serwer w Sowie](https://github.com/sowalang/sowa#serwer-strony-w-sowie), trzy krótkie pliki w katalogu obok gry:
 
 ```sh
 sowa build --target wasm
