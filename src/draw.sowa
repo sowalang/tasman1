@@ -1,6 +1,6 @@
 desc Polecenia dla ekranu 640×350 w 16 kolorach i ramki, z których składają się wszystkie okna gry.
 
-type Colour = Int(α >= 0 && α <= 15)
+type Colour = Int(value >= 0 && value <= 15)
   desc Numer koloru karty EGA, np. 0 czarny, 1 niebieski, 4 czerwony, 6 brązowy, 7 jasnoszary, 8 ciemnoszary, 15 biały.
 type Face = Small | Slim | Upright
   desc Krój pisma: Small to znaki 8×8, Slim to napisy na przyciskach, a Upright to duży napis pisany z dołu do góry.
@@ -8,8 +8,8 @@ type Draw = Fill(x: Int, y: Int, width: Int, height: Int, colour: Colour)
   | Image(x: Int, y: Int, name: String)
   | Label(x: Int, y: Int, colour: Colour, face: Face, text: String)
   | Dots(x: Int, y: Int, colour: Colour, rows: List<String>)
-  | Wait(ms: Int(α >= 0))
-  | Sound(from_hz: Int, to_hz: Int, ms: Int(α >= 0))
+  | Wait(ms: Int(value >= 0))
+  | Sound(from_hz: Int, to_hz: Int, ms: Int(value >= 0))
   desc
     Jedno polecenie. Dots stawia punkt tam, gdzie w wierszu jest `1`, a resztę zostawia.
     Wait i Sound wstrzymują następne polecenia o podany czas.
@@ -45,7 +45,7 @@ fn moved_down(show: List<Draw>, by: Int) -> List<Draw>
 
   example moved_down([box(1, 2, 3, 4, 7), Wait(ms: 5)], 10) == [box(1, 12, 3, 14, 7), Wait(ms: 5)]
 
-fn duration(show: List<Draw>) -> Int(α >= 0)
+fn duration(show: List<Draw>) -> Int(value >= 0)
   desc Ile milisekund trwa pokaz.
 
   example duration([Wait(ms: 50), clear_screen(), Sound(from_hz: 100, to_hz: 100, ms: 20)]) == 70

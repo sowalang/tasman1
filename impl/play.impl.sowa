@@ -80,7 +80,7 @@ fn without_tasman(game: Game) -> Game
   board = game.board with squares: replace_at(game.board.squares, i, square)
   return showing(game with board: board, [Image(x: square_x(i), y: square_y(i), name: "blast")])
 
-fn next_tick(game: Game) -> Int(α >= 10 && α <= 100)
+fn next_tick(game: Game) -> Int(value >= 10 && value <= 100)
   ms = game.waiting / 5 + 1
   if ms < 10
     return 10

@@ -68,7 +68,7 @@ fn lower(draw: Draw, by: Int) -> Draw
     Wait w  => return w
     Sound s => return s
 
-fn duration(show: List<Draw>) -> Int(α >= 0)
+fn duration(show: List<Draw>) -> Int(value >= 0)
   var total = 0
   for draw in show
     match draw

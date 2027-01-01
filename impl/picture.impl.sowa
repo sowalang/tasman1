@@ -1,4 +1,4 @@
-fn decode_mst(text: String, count: Int(α >= 0)) -> List<String>
+fn decode_mst(text: String, count: Int(value >= 0)) -> List<String>
   var pixels = []
   var colour = "0"
   var digits_left = 0
@@ -44,7 +44,7 @@ fn min_of(a: Int, b: Int) -> Int
     return a
   return b
 
-fn cut(sheet: List<String>, sheet_width: Int(α > 0), x: Int, y: Int, width: Int, height: Int) -> Picture
+fn cut(sheet: List<String>, sheet_width: Int(value > 0), x: Int, y: Int, width: Int, height: Int) -> Picture
   var pixels = []
   var row = y
   while row < y + height

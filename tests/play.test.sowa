@@ -6,7 +6,7 @@ fn play(game: Game, direction: Direction, ms: Int) -> Played
   // Trzymany klawisz nie przyspiesza: jedno wywołanie to jeden krok.
   example drawing(items_of(play(new_game(level_items(["T..E"]), 100, 0, 0), ToRight, 1000).game.board), 4, 1) == [" T.E"]
 
-fn next_tick(game: Game) -> Int(α >= 10 && α <= 100)
+fn next_tick(game: Game) -> Int(value >= 10 && value <= 100)
   example next_tick(new_game(level_items(["T.E"]), 800, 0, 0)) == 10
   example next_tick(play(new_game(level_items(["T.E"]), 800, 0, 0), Standing, 1).game) == 100
 
