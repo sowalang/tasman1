@@ -1,12 +1,12 @@
-# Przykładowy projekt: tasman
+# tasman
 
-Gra logiczna z 1995 roku, napisana wtedy w Turbo Pascalu 7 na DOS-a, a tu przepisana na Sowę. Tasman zbiera monety na planszy 10×10, ucieka przed spadającymi kamieniami, uważa na nitroglicerynę i szuka wyjścia. Gra działa w oknie na macOS i w przeglądarce.
+Gra logiczna z 1995 roku, napisana wtedy w Turbo Pascalu 7 na DOS-a, a tu przepisana na [Sowę](https://github.com/marcin/sowa). Tasman zbiera monety na planszy 10×10, ucieka przed spadającymi kamieniami, uważa na nitroglicerynę i szuka wyjścia. Gra działa w oknie na macOS i w przeglądarce.
 
 ![Dwa ekrany gry: tytuł ułożony z desek i plansza 1 z Tasmanem, monetami, kamieniami i murem](widok.png)
 
 Grafika jest taka sama co do punktu. Obrazki i plansze to oryginalne pliki gry, litery są przepisane do własnego formatu ([docs/format-plikow.md](docs/format-plikow.md#czcionki)), a `sowa test` porównuje skróty 13 ekranów ze skrótami klatek oryginału z emulatora DOSBox-X ([docs/ekrany.md](docs/ekrany.md#porównanie-z-oryginałem)). Dźwięk to ta sama fala, którą Turbo Pascal wysyłał do głośnika w komputerze ([docs/ekrany.md](docs/ekrany.md#dźwięk)).
 
-Przykład pokazuje:
+Ten projekt pokazuje:
 
 - całą grę jako jedną funkcję: stan i klawisz na wejściu, nowy stan i polecenia dla ekranu na wyjściu ([src/game.sowa](src/game.sowa)),
 - reguły, których przykłady to małe plansze narysowane znakami ([src/rules.sowa](src/rules.sowa), [tests/rules.test.sowa](tests/rules.test.sowa)),
@@ -17,22 +17,21 @@ Przykład pokazuje:
 
 ## Uruchomienie
 
-Potrzebny jest Rust (cargo). Z katalogu głównego repozytorium:
+Potrzebny jest [kompilator Sowy](https://github.com/marcin/sowa/blob/main/compiler/README.md).
 
 ```sh
-cargo build --release --manifest-path compiler/Cargo.toml
-compiler/target/release/sowa run examples/tasman
+sowa run
 ```
 
-Otworzy się okno z grą. `sowa build examples/tasman` tworzy zwykły program `examples/tasman/.sowa/app_rs`, z grafiką w środku. Uruchamia się go w katalogu, w którym jest podkatalog `plansze`.
+Otworzy się okno z grą. `sowa build` tworzy zwykły program `.sowa/app_rs`, z grafiką w środku. Uruchamia się go w katalogu, w którym jest podkatalog `plansze`.
 
-Ta sama gra w przeglądarce ([szczegóły](../../README.md#gra-w-oknie-i-na-stronie)). `strona` to [mały serwer w Sowie](../../README.md#serwer-strony-w-sowie), trzy krótkie pliki:
+Ta sama gra w przeglądarce ([szczegóły](https://github.com/marcin/sowa#gra-w-oknie-i-na-stronie)). `strona` to [mały serwer w Sowie](https://github.com/marcin/sowa#serwer-strony-w-sowie), trzy krótkie pliki w katalogu obok gry:
 
 ```sh
-compiler/target/release/sowa build --target wasm examples/tasman
-mkdir -p strona/impl/public
-cp examples/tasman/.sowa/{index.html,sowa.js,app.wasm} strona/impl/public/
-compiler/target/release/sowa run strona
+sowa build --target wasm
+mkdir -p ../strona/impl/public
+cp .sowa/{index.html,sowa.js,app.wasm} ../strona/impl/public/
+sowa run ../strona
 ```
 
 Adres: http://localhost:7777. Plansza z edytora zostaje w pamięci przeglądarki.
@@ -40,8 +39,8 @@ Adres: http://localhost:7777. Plansza z edytora zostaje w pamięci przeglądarki
 Sprawdzenie:
 
 ```sh
-compiler/target/release/sowa check examples/tasman
-compiler/target/release/sowa test examples/tasman
+sowa check
+sowa test
 ```
 
 ## Klawisze
@@ -93,3 +92,7 @@ tasman/
 - **Klawisze nie mają przypadkowych zamienników.** W oryginale np. duże `D` działało jak `F10`, bo gra nie odróżniała klawiszy specjalnych od liter.
 - **Przytrzymana strzałka nie zbiera się na zapas**, więc Tasman staje od razu po puszczeniu strzałki.
 - **Dźwięk nie zależy od obudowy.** Słychać samą falę prostokątną, bez brzmienia małego głośnika z 1995 roku.
+
+## Licencja
+
+Gra nie ma na razie licencji, więc wszystkie prawa są zastrzeżone. Kod i grafikę można tu obejrzeć, ale żeby ich użyć, zmienić je albo rozpowszechniać, trzeba mieć zgodę autorów.

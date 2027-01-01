@@ -1,2 +1,4 @@
+# GitHub nie zna Sowy, więc koloruje pliki .sowa jak Rusta.
+*.sowa       linguist-language=Rust
 # Kod w impl/ jest w PR domyślnie zwinięty: recenzent widzi specyfikację z src/.
 impl/**      linguist-generated=true
